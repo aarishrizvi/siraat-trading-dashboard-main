@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 214 33% 6%;
+    --foreground: 210 20% 90%;
+
+    --card: 213 27% 10%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 213 27% 10%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 157 100% 50%;
+    --primary-foreground: 214 33% 6%;
+
+    --secondary: 213 20% 16%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 213 20% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 213 20% 18%;
+    --accent-foreground: 210 20% 90%;
+
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 20% 18%;
+    --input: 213 20% 18%;
+    --ring: 157 100% 50%;
+
+    --radius: 0.5rem;
+
+    --profit: 157 100% 50%;
+    --loss: 0 100% 65%;
+    --warning: 45 100% 60%;
+    --info: 210 100% 60%;
+
+    --sidebar-background: 214 33% 5%;
+    --sidebar-foreground: 210 20% 70%;
+    --sidebar-primary: 157 100% 50%;
+    --sidebar-primary-foreground: 214 33% 6%;
+    --sidebar-accent: 213 20% 12%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 213 20% 15%;
+    --sidebar-ring: 157 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .trading-panel {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .glow-green {
+    text-shadow: 0 0 10px hsl(var(--profit) / 0.5);
+  }
+
+  .glow-red {
+    text-shadow: 0 0 10px hsl(var(--loss) / 0.5);
+  }
+
+  .metric-card {
+    @apply trading-panel p-4 relative overflow-hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[2px];
+  }
+
+  .metric-card-profit::before {
+    background: hsl(var(--profit));
+    box-shadow: 0 0 15px hsl(var(--profit) / 0.4);
+  }
+
+  .metric-card-loss::before {
+    background: hsl(var(--loss));
+    box-shadow: 0 0 15px hsl(var(--loss) / 0.4);
+  }
+
+  .metric-card-info::before {
+    background: hsl(var(--info));
+    box-shadow: 0 0 15px hsl(var(--info) / 0.4);
+  }
+
+  .metric-card-warning::before {
+    background: hsl(var(--warning));
+    box-shadow: 0 0 15px hsl(var(--warning) / 0.4);
+  }
+
+  .log-entry {
+    @apply font-mono text-xs py-1 px-2 border-b border-border/50;
+  }
+
+  .shariah-notice {
+    @apply bg-card border border-border rounded-lg p-3 text-xs;
+    border-left: 3px solid hsl(var(--profit));
+  }
+}
